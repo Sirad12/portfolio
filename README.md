@@ -1,10 +1,9 @@
 # Portfolio — Ndeye Sira Dia
 
-Portfolio personnel de **Ndeye Sira Dia**, étudiante en Licence 3 Informatique (Big Data) à DIT Dakar.
 
 Site en ligne : **https://sirad12.github.io/portfolio/**
 
-Ce site présente mon parcours, ma stack technique et neuf projets réalisés autour de la donnée : applications web, pipelines de données, machine learning, cybersécurité et IA générative.
+Ce site présente mon parcours, ma stack technique et quelques projets réalisés autour de la donnée : applications web, pipelines de données, machine learning, cybersécurité et IA générative.
 
 ## Contenu du site
 
