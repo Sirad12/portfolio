@@ -1,0 +1,44 @@
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+.app {
+  --bg: #f4f1ff;
+  --ink: #1c1245;
+  background-color: #f4f1ff;
+  background-image:
+    radial-gradient(72% 26% at 100% 8%, rgba(215, 180, 255, 0.42) 0%, rgba(215, 180, 255, 0) 72%),
+    radial-gradient(62% 22% at 0% 22%, rgba(255, 197, 61, 0.2) 0%, rgba(255, 197, 61, 0) 72%),
+    radial-gradient(68% 24% at 100% 37%, rgba(123, 224, 195, 0.26) 0%, rgba(123, 224, 195, 0) 72%),
+    radial-gradient(64% 24% at 0% 53%, rgba(215, 180, 255, 0.3) 0%, rgba(215, 180, 255, 0) 72%),
+    radial-gradient(66% 22% at 100% 69%, rgba(255, 197, 61, 0.2) 0%, rgba(255, 197, 61, 0) 72%),
+    radial-gradient(68% 24% at 0% 85%, rgba(123, 224, 195, 0.24) 0%, rgba(123, 224, 195, 0) 72%),
+    linear-gradient(180deg, #f3eeff 0%, #faf7ff 18%, #f4f1ff 36%, #f8f3ff 54%, #fcf8f5 72%, #f4f1ff 100%);
+  color: var(--ink);
+  font: 18px/1.6 Figtree, sans-serif;
+  min-height: 100vh;
+  padding: 0 max(20px, calc(50% - 540px));
+  overflow-x: clip;
+}
+.app.dark {
+  --bg: #1c1245;
+  --ink: #f4f1ff;
+  color-scheme: dark;
+  background-color: #191140;
+  background-image:
+    radial-gradient(72% 26% at 100% 8%, rgba(139, 108, 246, 0.24) 0%, rgba(139, 108, 246, 0) 72%),
+    radial-gradient(62% 22% at 0% 22%, rgba(255, 197, 61, 0.08) 0%, rgba(255, 197, 61, 0) 72%),
+    radial-gradient(68% 24% at 100% 37%, rgba(123, 224, 195, 0.09) 0%, rgba(123, 224, 195, 0) 72%),
+    radial-gradient(64% 24% at 0% 53%, rgba(139, 108, 246, 0.18) 0%, rgba(139, 108, 246, 0) 72%),
+    radial-gradient(66% 22% at 100% 69%, rgba(255, 197, 61, 0.08) 0%, rgba(255, 197, 61, 0) 72%),
+    radial-gradient(68% 24% at 0% 85%, rgba(123, 224, 195, 0.09) 0%, rgba(123, 224, 195, 0) 72%),
+    linear-gradient(180deg, #1d1348 0%, #191140 18%, #171039 36%, #1c1247 54%, #1a1142 72%, #1c1245 100%);
+}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.1}
+h2{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:28px}
+.progress{position:fixed;top:0;left:0;right:0;height:5px;background:#ffc53d;transform-origin:0;z-index:9}
+button{font:inherit;color:inherit;background:none;border:1px solid;border-radius:99px;padding:2px 14px;cursor:pointer}
+.btn{display:inline-block;background:#ffc53d;color:#1c1245;padding:12px 24px;border-radius:99px;font-weight:600;text-decoration:none;margin-top:16px;margin-right:16px}
+section{padding:80px 0}
+.big{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.4;margin-bottom:20px}
+ul,ol{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:14px 0 26px}
+li{border:2px solid;border-radius:99px;padding:6px 16px;font-weight:600}
