@@ -92,7 +92,7 @@ export const PROJECTS = [
     links: {
       github: "https://github.com/Sirad12/Interface_ChatBot",
       demo: "https://sirad12.github.io/Interface_ChatBot/",
-      note: "Démo en ligne : l’interface est servie par GitHub Pages et l’API FastAPI par Render (Docker). En local, l’ensemble se lance avec Docker et une clé Google AI Studio (GOOGLE_API_KEY).",
+      note: null,
     },
   },
   {
