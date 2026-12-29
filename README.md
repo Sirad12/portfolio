@@ -20,7 +20,7 @@ Ce site présente mon parcours, ma stack technique et quelques projets réalisé
 
 | # | Projet | Domaine | Dépôt | Démonstration |
 | --- | --- | --- | --- | --- |
-| 01 | Chatbot RAG — Bureau des Passeports | IA générative | [Chatbot-BDPP](https://github.com/Sirad12/Chatbot-BDPP) | [Démo](https://sirad12.github.io/Interface_ChatBot/) |
+| 01 | Chatbot RAG — Bureau des Passeports | IA générative | [Interface_ChatBot](https://github.com/Sirad12/Interface_ChatBot) | [Démo](https://sirad12.github.io/Interface_ChatBot/) |
 | 02 | Retail Sales Data Cleaning | Data Analysis | [retail-sales-data-cleaning](https://github.com/Sirad12/retail-sales-data-cleaning) | — |
 | 03 | SenAlert — signalement citoyen & CI/CD | DevOps / CI-CD | [senalert-devops](https://github.com/senalert-devops) | — |
 | 04 | Mobile Money Data Pipeline | Data Engineering | [mobile_money_pipeline](https://github.com/Sirad12/mobile_money_pipeline) | — |
