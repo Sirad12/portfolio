@@ -40,16 +40,16 @@
   grid-area: avatar;
   justify-self: center;
   align-self: center;
-  width: 100%;
-  max-width: 460px;
+  width: calc(100% + 28px);
+  max-width: 480px;
 }
 
 .hero .hero-avatar {
   display: block;
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   height: auto;
-  max-height: 74vh;
+  max-height: 78vh;
   object-fit: contain;
   cursor: grab;
   user-select: none;
@@ -322,13 +322,13 @@
   }
 
   .hero-avatar-wrap {
-    max-width: min(300px, 72vw);
+    max-width: min(312px, 76vw);
     margin-top: 10px;
   }
 
   .hero .hero-avatar {
     max-width: 100%;
-    max-height: 36vh;
+    max-height: 38vh;
   }
 
   .hero-thought {
