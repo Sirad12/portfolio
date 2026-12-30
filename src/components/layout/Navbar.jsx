@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import GooeyNav from "../GooeyNav";
 import "./Navbar.css";
@@ -6,11 +6,15 @@ import "./Navbar.css";
 const liens = [
   { label: "Accueil", href: "#accueil" },
   { label: "À propos", href: "#apropos" },
-  { label: "Stack", href: "#stack" },
+  { label: "Stack technique", short: "Stack", href: "#stack" },
   { label: "Projets", href: "#projets" },
   { label: "Activités", href: "#au-dela" },
   { label: "Contact", href: "#contact" },
 ];
+
+const DESKTOP_QUERY = "(min-width: 768px)";
+
+const readDesktop = () => typeof window !== "undefined" && window.matchMedia(DESKTOP_QUERY).matches;
 
 const initialActive = () => {
   if (typeof window === "undefined") return 0;
@@ -20,10 +24,30 @@ const initialActive = () => {
 
 export default function Navbar({ dark, onToggleTheme, heroRef }) {
   const [compact, setCompact] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(readDesktop);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(initialActive);
   const panelRef = useRef(null);
   const toggleRef = useRef(null);
+
+  useEffect(() => {
+    const query = window.matchMedia(DESKTOP_QUERY);
+    const sync = () => setIsDesktop(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  const collapsed = compact && !isDesktop;
+
+  const pillItems = useMemo(
+    () =>
+      liens.map(({ label, short, href }) => ({
+        label: !isDesktop && short ? short : label,
+        href,
+      })),
+    [isDesktop]
+  );
 
   useEffect(() => {
     const hero = heroRef?.current;
@@ -37,8 +61,8 @@ export default function Navbar({ dark, onToggleTheme, heroRef }) {
   }, [heroRef]);
 
   useEffect(() => {
-    if (!compact) setOpen(false);
-  }, [compact]);
+    if (!collapsed) setOpen(false);
+  }, [collapsed]);
 
   const activeRef = useRef(active);
   activeRef.current = active;
@@ -90,10 +114,10 @@ export default function Navbar({ dark, onToggleTheme, heroRef }) {
 
   return (
     <div className="navbar">
-      <div className={`navbar-full${compact ? " is-hidden" : ""}`} aria-hidden={compact}>
+      <div className={`navbar-full${collapsed ? " is-hidden" : ""}`} aria-hidden={collapsed}>
         <div className="barre">
           <GooeyNav
-            items={liens}
+            items={pillItems}
             activeIndex={active}
             onChange={(index) => setActive(index)}
             particleCount={12}
@@ -115,16 +139,16 @@ export default function Navbar({ dark, onToggleTheme, heroRef }) {
       <button
         ref={toggleRef}
         type="button"
-        className={`navbar-toggle${compact ? " is-visible" : ""}`}
+        className={`navbar-toggle${collapsed ? " is-visible" : ""}`}
         onClick={() => {
-          if (!compact) return;
+          if (!collapsed) return;
           setOpen((value) => !value);
         }}
         aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
         aria-expanded={open}
         aria-controls="nav-panel"
-        aria-hidden={!compact}
-        tabIndex={compact ? 0 : -1}
+        aria-hidden={!collapsed}
+        tabIndex={collapsed ? 0 : -1}
       >
         <span className={`menu-icon${open ? " is-open" : ""}`} aria-hidden="true">
           <span />
@@ -135,7 +159,7 @@ export default function Navbar({ dark, onToggleTheme, heroRef }) {
 
       <div className="nav-panel-slot">
         <AnimatePresence>
-          {open && compact && (
+          {open && collapsed && (
             <motion.nav
               id="nav-panel"
               ref={panelRef}
