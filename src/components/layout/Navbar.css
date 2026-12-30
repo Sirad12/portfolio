@@ -338,13 +338,6 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 900px) {
-  .barre .gooey-nav {
-    --gn-font: 13px;
-    --gn-x: 12px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

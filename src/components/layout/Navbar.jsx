@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import GooeyNav from "../GooeyNav";
 import "./Navbar.css";
@@ -6,7 +6,7 @@ import "./Navbar.css";
 const liens = [
   { label: "Accueil", href: "#accueil" },
   { label: "À propos", href: "#apropos" },
-  { label: "Stack technique", short: "Stack", href: "#stack" },
+  { label: "Stack", href: "#stack" },
   { label: "Projets", href: "#projets" },
   { label: "Activités", href: "#au-dela" },
   { label: "Contact", href: "#contact" },
@@ -39,15 +39,6 @@ export default function Navbar({ dark, onToggleTheme, heroRef }) {
   }, []);
 
   const collapsed = compact && !isDesktop;
-
-  const pillItems = useMemo(
-    () =>
-      liens.map(({ label, short, href }) => ({
-        label: !isDesktop && short ? short : label,
-        href,
-      })),
-    [isDesktop]
-  );
 
   useEffect(() => {
     const hero = heroRef?.current;
@@ -117,7 +108,7 @@ export default function Navbar({ dark, onToggleTheme, heroRef }) {
       <div className={`navbar-full${collapsed ? " is-hidden" : ""}`} aria-hidden={collapsed}>
         <div className="barre">
           <GooeyNav
-            items={pillItems}
+            items={liens}
             activeIndex={active}
             onChange={(index) => setActive(index)}
             particleCount={12}
