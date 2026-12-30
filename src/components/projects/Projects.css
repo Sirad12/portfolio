@@ -54,6 +54,10 @@
   text-transform: uppercase;
 }
 
+.projects-eyebrow__num {
+  color: var(--projects-violet);
+}
+
 .projects-title {
   display: flex;
   flex-direction: column;
@@ -956,6 +960,10 @@
   border-color: rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.07);
   color: #d9ccff;
+}
+
+.app.dark .projects-eyebrow__num {
+  color: var(--projects-accent);
 }
 
 .app.dark .projects-title__line--accent {

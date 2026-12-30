@@ -233,7 +233,7 @@ export default function Contact() {
         <header className="ct-head">
           <FadeContent className="ct-reveal" blur={4} duration={0.8} threshold={0.2}>
             <p className="ct-eyebrow">
-              Et si on échangeait ?
+              <span className="ct-eyebrow__num">05</span> — Et si on échangeait ?
             </p>
           </FadeContent>
 
@@ -259,67 +259,83 @@ export default function Contact() {
             <FadeContent className="ct-reveal ct-channels-wrap" blur={4} duration={0.95} delay={0.1} threshold={0.1}>
               <ul className="ct-channels" aria-label="Mes coordonnées">
                 <li className="ct-channel">
-                  <span className="ct-channel__label">Email</span>
-                  <div className="ct-mail-row">
-                    <a className="ct-link ct-link--mail" href={GMAIL_URL} target="_blank" rel="noreferrer">
-                      <span className="ct-link__text">{EMAIL}</span>
-                      <span className="sr-only"> (ouvre Gmail dans un nouvel onglet)</span>
-                    </a>
-                    <button
-                      type="button"
-                      className={`ct-mail ct-mail--copy${copyEmail === "copied" ? " is-copied" : ""}${
-                        copyEmail === "failed" ? " is-failed" : ""
-                      }`}
-                      onClick={handleCopyEmail}
-                      aria-label={`Copier l’adresse e-mail : ${EMAIL}`}
-                      title="Copier l’adresse e-mail"
-                    >
-                      <span className="ct-mail__flag" aria-hidden="true">
-                        {copyEmail === "copied" ? (
-                          <>
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="m3.4 8.4 3 3 6.2-6.6" />
-                            </svg>
-                            Copié
-                          </>
-                        ) : copyEmail === "failed" ? (
-                          "Copie impossible"
-                        ) : (
-                          <>
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                              <rect x="5.6" y="5.6" width="7.6" height="7.6" rx="1.6" />
-                              <path d="M10.4 5.6V4.2c0-.9-.7-1.6-1.6-1.6H4.2c-.9 0-1.6.7-1.6 1.6v4.6c0 .9.7 1.6 1.6 1.6h1.4" />
-                            </svg>
-                            Copier
-                          </>
-                        )}
-                      </span>
-                    </button>
-                    <span className="sr-only" role="status">
-                      {emailAnnouncement}
+                  <a className="ct-link ct-link--mail" href={GMAIL_URL} target="_blank" rel="noreferrer">
+                    <span className="ct-link__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="2.6" />
+                        <path d="m3.6 7.5 8.4 5.7 8.4-5.7" />
+                      </svg>
                     </span>
-                  </div>
+                    <span className="ct-link__text">{EMAIL}</span>
+                    <span className="sr-only"> (ouvre Gmail dans un nouvel onglet)</span>
+                  </a>
+                  <button
+                    type="button"
+                    className={`ct-mail ct-mail--copy${copyEmail === "copied" ? " is-copied" : ""}${
+                      copyEmail === "failed" ? " is-failed" : ""
+                    }`}
+                    onClick={handleCopyEmail}
+                    aria-label={`Copier l’adresse e-mail : ${EMAIL}`}
+                    title="Copier l’adresse e-mail"
+                  >
+                    <span className="ct-mail__flag" aria-hidden="true">
+                      {copyEmail === "copied" ? (
+                        <>
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="m3.4 8.4 3 3 6.2-6.6" />
+                          </svg>
+                          Copié
+                        </>
+                      ) : copyEmail === "failed" ? (
+                        "Copie impossible"
+                      ) : (
+                        <>
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                            <rect x="5.6" y="5.6" width="7.6" height="7.6" rx="1.6" />
+                            <path d="M10.4 5.6V4.2c0-.9-.7-1.6-1.6-1.6H4.2c-.9 0-1.6.7-1.6 1.6v4.6c0 .9.7 1.6 1.6 1.6h1.4" />
+                          </svg>
+                          Copier
+                        </>
+                      )}
+                    </span>
+                  </button>
+                  <span className="sr-only" role="status">
+                    {emailAnnouncement}
+                  </span>
                 </li>
 
                 <li className="ct-channel">
-                  <span className="ct-channel__label">GitHub</span>
-                  <a className="ct-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
-                    <span className="ct-link__text">{GITHUB_LABEL}</span>
+                  <a className="ct-link" href={LINKEDIN_URL} target="_blank" rel="noreferrer" title={LINKEDIN_LABEL}>
+                    <span className="ct-link__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0Z" />
+                      </svg>
+                    </span>
+                    <span className="ct-link__text">LinkedIn</span>
                     <span className="sr-only"> (ouvre dans un nouvel onglet)</span>
                   </a>
                 </li>
 
                 <li className="ct-channel">
-                  <span className="ct-channel__label">LinkedIn</span>
-                  <a className="ct-link" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
-                    <span className="ct-link__text">{LINKEDIN_LABEL}</span>
+                  <a className="ct-link" href={GITHUB_URL} target="_blank" rel="noreferrer" title={GITHUB_LABEL}>
+                    <span className="ct-link__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z" />
+                      </svg>
+                    </span>
+                    <span className="ct-link__text">GitHub</span>
                     <span className="sr-only"> (ouvre dans un nouvel onglet)</span>
                   </a>
                 </li>
 
                 <li className="ct-channel">
-                  <span className="ct-channel__label">CV</span>
                   <a className="ct-link ct-link--cv" href={CV_URL} download>
+                    <span className="ct-link__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 4.2v10.3M7.7 10.4 12 14.7l4.3-4.3" />
+                        <path d="M4.8 19.4h14.4" />
+                      </svg>
+                    </span>
                     <span className="ct-link__text">Télécharger mon CV</span>
                   </a>
                 </li>

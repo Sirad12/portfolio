@@ -54,6 +54,10 @@
   text-transform: uppercase;
 }
 
+.about-eyebrow__num {
+  color: var(--about-violet);
+}
+
 .about-title {
   display: flex;
   flex-direction: column;
@@ -326,6 +330,10 @@
   border-color: rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.07);
   color: #d9ccff;
+}
+
+.app.dark .about-eyebrow__num {
+  color: var(--about-accent);
 }
 
 .app.dark .about-title__line--accent {

@@ -35,7 +35,7 @@ export default function Beyond() {
         <header className="beyond-head">
           <FadeContent className="beyond-reveal" blur={4} duration={0.8} threshold={0.2}>
             <p className="beyond-eyebrow">
-              Au-delà de l’écran
+              <span className="beyond-eyebrow__num">04</span> — Au-delà de l’écran
             </p>
           </FadeContent>
 

@@ -17,7 +17,9 @@ export default function About() {
       <div className="about-canvas">
         <header className="about-head">
           <FadeContent className="about-reveal" blur={4} duration={0.8} threshold={0.2}>
-            <p className="about-eyebrow">À propos</p>
+            <p className="about-eyebrow">
+              <span className="about-eyebrow__num">01</span> — À propos
+            </p>
           </FadeContent>
 
           <div className="about-title" role="heading" aria-level={2}>

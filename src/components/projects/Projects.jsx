@@ -130,7 +130,7 @@ export default function Projects() {
         <header className="projects-head">
           <FadeContent className="projects-reveal" blur={4} duration={0.8} threshold={0.2}>
             <p className="projects-eyebrow">
-              Projets
+              <span className="projects-eyebrow__num">03</span> — Projets
             </p>
           </FadeContent>
 
