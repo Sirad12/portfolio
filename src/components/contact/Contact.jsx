@@ -233,7 +233,6 @@ export default function Contact() {
         <header className="ct-head">
           <FadeContent className="ct-reveal" blur={4} duration={0.8} threshold={0.2}>
             <p className="ct-eyebrow">
-              <span className="ct-eyebrow__dot" aria-hidden="true" />
               Et si on échangeait ?
             </p>
           </FadeContent>
@@ -264,9 +263,6 @@ export default function Contact() {
                   <div className="ct-mail-row">
                     <a className="ct-link ct-link--mail" href={GMAIL_URL} target="_blank" rel="noreferrer">
                       <span className="ct-link__text">{EMAIL}</span>
-                      <svg className="ct-link__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-                      </svg>
                       <span className="sr-only"> (ouvre Gmail dans un nouvel onglet)</span>
                     </a>
                     <button
@@ -309,9 +305,6 @@ export default function Contact() {
                   <span className="ct-channel__label">GitHub</span>
                   <a className="ct-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
                     <span className="ct-link__text">{GITHUB_LABEL}</span>
-                    <svg className="ct-link__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-                    </svg>
                     <span className="sr-only"> (ouvre dans un nouvel onglet)</span>
                   </a>
                 </li>
@@ -320,9 +313,6 @@ export default function Contact() {
                   <span className="ct-channel__label">LinkedIn</span>
                   <a className="ct-link" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
                     <span className="ct-link__text">{LINKEDIN_LABEL}</span>
-                    <svg className="ct-link__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-                    </svg>
                     <span className="sr-only"> (ouvre dans un nouvel onglet)</span>
                   </a>
                 </li>
@@ -331,10 +321,6 @@ export default function Contact() {
                   <span className="ct-channel__label">CV</span>
                   <a className="ct-link ct-link--cv" href={CV_URL} download>
                     <span className="ct-link__text">Télécharger mon CV</span>
-                    <svg className="ct-link__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M8 3.2v7.2M5.2 7.8 8 10.6l2.8-2.8" />
-                      <path d="M3.6 12.6h8.8" />
-                    </svg>
                   </a>
                 </li>
               </ul>
@@ -436,9 +422,6 @@ export default function Contact() {
                   aria-busy={busy || undefined}
                 >
                   {busy ? "Envoi en cours…" : "Envoyer le message"}
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M2.5 8h10M8.8 4.2 12.6 8l-3.8 3.8" />
-                  </svg>
                 </button>
                 <p className="ct-form__hint" id="ct-form-hint">
                   Votre message part directement dans ma boîte e-mail. Je vous réponds dès que possible.

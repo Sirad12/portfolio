@@ -16,14 +16,6 @@ function GitHubIcon() {
   );
 }
 
-function ExternalIcon() {
-  return (
-    <svg className="pm-btn__ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-    </svg>
-  );
-}
-
 function SectionHead({ letter, id, children }) {
   return (
     <div className="pm-section__head">
@@ -278,14 +270,12 @@ export default function ProjectModal({ project, index, total, onClose, onNavigat
                   <a className="pm-btn pm-btn--github" href={links.github} target="_blank" rel="noreferrer">
                     <GitHubIcon />
                     <span>Voir le projet sur GitHub</span>
-                    <ExternalIcon />
                     <span className="pm-sr"> (ouvre dans un nouvel onglet)</span>
                   </a>
                 )}
                 {links.demo && (
                   <a className="pm-btn pm-btn--demo" href={links.demo} target="_blank" rel="noreferrer">
                     <span>Voir la démonstration</span>
-                    <ExternalIcon />
                     <span className="pm-sr"> (ouvre dans un nouvel onglet)</span>
                   </a>
                 )}
@@ -319,11 +309,6 @@ export default function ProjectModal({ project, index, total, onClose, onNavigat
 
         <nav className="pm-pager" aria-label="Navigation entre les projets">
           <button type="button" className="pm-pager__btn pm-pager__btn--prev" onClick={() => onNavigate(-1)}>
-            <span className="pm-pager__arrow" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9.5 3.5 5 8l4.5 4.5" />
-              </svg>
-            </span>
             <span className="pm-pager__text">
               <span className="pm-pager__dir">Projet précédent</span>
               <span className="pm-pager__name">{previous.shortName}</span>
@@ -333,11 +318,6 @@ export default function ProjectModal({ project, index, total, onClose, onNavigat
             <span className="pm-pager__text">
               <span className="pm-pager__dir">Projet suivant</span>
               <span className="pm-pager__name">{next.shortName}</span>
-            </span>
-            <span className="pm-pager__arrow" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m6.5 3.5 4.5 4.5-4.5 4.5" />
-              </svg>
             </span>
           </button>
         </nav>

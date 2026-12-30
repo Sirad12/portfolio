@@ -37,7 +37,6 @@ export default function DataLab() {
         <header className="stack-head">
           <FadeContent className="stack-reveal" blur={4} duration={0.8} threshold={0.2}>
             <p className="stack-eyebrow">
-              <span className="stack-eyebrow__dot" aria-hidden="true" />
               Stack technique
             </p>
           </FadeContent>

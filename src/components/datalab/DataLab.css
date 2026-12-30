@@ -42,8 +42,7 @@
 .stack-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 16px 8px 13px;
+  padding: 8px 16px;
   border: 1px solid rgba(28, 18, 69, 0.08);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.62);
@@ -53,14 +52,6 @@
   letter-spacing: 0.18em;
   line-height: 1;
   text-transform: uppercase;
-}
-
-.stack-eyebrow__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--stack-yellow);
-  box-shadow: 0 0 0 4px rgba(255, 197, 61, 0.28);
 }
 
 .stack-title {

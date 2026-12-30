@@ -152,7 +152,8 @@ export default function Navbar({ dark, onToggleTheme, heroRef }) {
                   <li key={lien.href}>
                     <a
                       href={lien.href}
-                      className="nav-panel-link"
+                      className={`nav-panel-link${active === index ? " is-active" : ""}`}
+                      aria-current={active === index ? "location" : undefined}
                       onClick={() => {
                         setActive(index);
                         setOpen(false);

@@ -544,14 +544,6 @@
   height: 19px;
 }
 
-.pm-btn__ext {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  opacity: 0.8;
-  transition: transform 0.25s ease;
-}
-
 .pm-btn--demo {
   background: #ffc53d;
   color: #1c1245;
@@ -615,23 +607,6 @@
   text-align: right;
 }
 
-.pm-pager__arrow {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--pm-soft);
-  color: var(--pm-accent-ink);
-}
-
-.pm-pager__arrow svg {
-  width: 15px;
-  height: 15px;
-}
-
 .pm-pager__text {
   display: flex;
   flex-direction: column;
@@ -672,10 +647,6 @@
   .pm-btn--demo:hover {
     background: #ffd166;
     transform: translateY(-2px);
-  }
-
-  .pm-btn:hover .pm-btn__ext {
-    transform: translate(2px, -2px);
   }
 
   .pm-pager__btn:hover {
@@ -757,11 +728,6 @@
     border-radius: 15px;
   }
 
-  .pm-pager__arrow {
-    width: 30px;
-    height: 30px;
-  }
-
   .pm-pager__name {
     font-size: 0.84rem;
   }
@@ -776,7 +742,6 @@
 @media (prefers-reduced-motion: reduce) {
   .pm-close,
   .pm-btn,
-  .pm-btn__ext,
   .pm-pager__btn {
     transition: none;
   }
@@ -784,10 +749,6 @@
   .pm-close:hover,
   .pm-btn:hover,
   .pm-pager__btn:hover {
-    transform: none;
-  }
-
-  .pm-btn:hover .pm-btn__ext {
     transform: none;
   }
 }

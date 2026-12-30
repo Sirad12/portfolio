@@ -210,10 +210,19 @@
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
+.nav-panel-link.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffc53d;
+}
+
 @media (hover: hover) {
   .nav-panel-link:hover {
     background: rgba(255, 255, 255, 0.09);
     color: #ffc53d;
+  }
+
+  .nav-panel-link.is-active:hover {
+    background: rgba(255, 255, 255, 0.18);
   }
 }
 

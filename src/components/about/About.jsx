@@ -32,70 +32,79 @@ export default function About() {
 
         <div className="about-story">
           <div className="about-info">
-            <FadeContent
-              className="about-reveal about-info__section about-info__section--formation"
-              blur={4}
-              duration={0.9}
-              delay={0.05}
-              threshold={0.15}
-            >
-              <div className="about-formation__top">
-                <p className="about-info__caption">Formation</p>
-                <p className="about-info__period">2024 — en cours</p>
-              </div>
-              <div className="about-formation__mono" aria-hidden="true">
-                L3
-              </div>
-              <h3 className="about-info__title">Licence 3 Informatique.</h3>
-              <p className="about-info__sub">Option Big Data.</p>
-              <p className="about-info__sub">Dakar Institute of Technology.</p>
+            <FadeContent className="about-reveal about-info__section" blur={4} duration={0.9} delay={0.05} threshold={0.15}>
+              <p className="about-info__caption">Formation</p>
+              <ul className="about-info__list">
+                <li className="about-info__item">
+                  <span className="about-info__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="m12 4.5 9.5 4.2-9.5 4.2-9.5-4.2L12 4.5Z" />
+                      <path d="M6.4 11v4c0 1.7 2.5 2.9 5.6 2.9s5.6-1.2 5.6-2.9v-4" />
+                      <path d="M21.5 8.7v5.1" />
+                    </svg>
+                  </span>
+                  <div className="about-info__body">
+                    <h3 className="about-info__title">Licence 3 Informatique.</h3>
+                    <p className="about-info__sub">Option Big Data · Dakar Institute of Technology.</p>
+                  </div>
+                </li>
+              </ul>
             </FadeContent>
 
-            <FadeContent
-              className="about-reveal about-info__section about-info__section--distinctions"
-              blur={4}
-              duration={0.9}
-              delay={0.1}
-              threshold={0.15}
-            >
+            <FadeContent className="about-reveal about-info__section" blur={4} duration={0.9} delay={0.1} threshold={0.15}>
               <p className="about-info__caption">Distinctions</p>
-              <div className="about-info__body">
-                <h3 className="about-info__title">AWS Educate.</h3>
-                <p className="about-info__sub">Badges obtenus · 2025.</p>
-                <a
-                  className="about-info__link"
-                  href="https://www.credly.com/users/ndeye-sira-dia/badges"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Voir mes badges
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-                  </svg>
-                </a>
-              </div>
+              <ul className="about-info__list">
+                <li className="about-info__item">
+                  <span className="about-info__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="9.2" r="5.3" />
+                      <path d="m9.7 9.3 1.6 1.6 3-3.2" />
+                      <path d="m8.6 13.5-1.5 6.5 4.9-2.5 4.9 2.5-1.5-6.5" />
+                    </svg>
+                  </span>
+                  <div className="about-info__body">
+                    <h3 className="about-info__title">AWS Educate.</h3>
+                    <p className="about-info__sub">Badges obtenus · 2025.</p>
+                    <a
+                      className="about-info__link"
+                      href="https://www.credly.com/users/ndeye-sira-dia/badges"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Voir mes badges
+                    </a>
+                  </div>
+                </li>
+              </ul>
             </FadeContent>
 
-            <FadeContent
-              className="about-reveal about-info__section about-info__section--langs"
-              blur={4}
-              duration={0.9}
-              delay={0.15}
-              threshold={0.15}
-            >
+            <FadeContent className="about-reveal about-info__section" blur={4} duration={0.9} delay={0.15} threshold={0.15}>
               <p className="about-info__caption">Langues</p>
-              <ul className="about-langs">
-                <li className="about-lang">
-                  <span className="about-lang__name">Wolof</span>
-                  <span className="about-lang__level">Langue maternelle</span>
-                </li>
-                <li className="about-lang">
-                  <span className="about-lang__name">Français</span>
-                  <span className="about-lang__level">Courant</span>
-                </li>
-                <li className="about-lang">
-                  <span className="about-lang__name">Anglais</span>
-                  <span className="about-lang__level">B2</span>
+              <ul className="about-info__list">
+                <li className="about-info__item">
+                  <span className="about-info__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="8.5" />
+                      <path d="M3.6 12h16.8" />
+                      <path d="M12 3.5c2.6 2.3 4 5.2 4 8.5s-1.4 6.2-4 8.5c-2.6-2.3-4-5.2-4-8.5s1.4-6.2 4-8.5Z" />
+                    </svg>
+                  </span>
+                  <div className="about-info__body">
+                    <ul className="about-langs">
+                      <li className="about-lang">
+                        <span className="about-lang__name">Wolof</span>
+                        <span className="about-lang__level">Langue maternelle</span>
+                      </li>
+                      <li className="about-lang">
+                        <span className="about-lang__name">Français</span>
+                        <span className="about-lang__level">Courant</span>
+                      </li>
+                      <li className="about-lang">
+                        <span className="about-lang__name">Anglais</span>
+                        <span className="about-lang__level">B2</span>
+                      </li>
+                    </ul>
+                  </div>
                 </li>
               </ul>
             </FadeContent>

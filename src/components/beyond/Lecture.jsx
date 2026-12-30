@@ -63,9 +63,6 @@ export default function Lecture() {
                 <span className="le-source">{current.source}</span>
                 <span className="le-turn">
                   Tourner la page
-                  <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M1 6h17M13 1l5 5-5 5" />
-                  </svg>
                 </span>
               </span>
             </motion.button>

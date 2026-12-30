@@ -42,8 +42,7 @@
 .projects-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 16px 8px 13px;
+  padding: 8px 16px;
   border: 1px solid rgba(28, 18, 69, 0.08);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.62);
@@ -53,14 +52,6 @@
   letter-spacing: 0.18em;
   line-height: 1;
   text-transform: uppercase;
-}
-
-.projects-eyebrow__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--projects-yellow);
-  box-shadow: 0 0 0 4px rgba(255, 197, 61, 0.28);
 }
 
 .projects-title {
@@ -101,13 +92,6 @@
   font-weight: 500;
   line-height: 1.5;
   color: var(--projects-ink-faint);
-}
-
-.projects-choose svg {
-  flex: none;
-  width: 15px;
-  height: 15px;
-  color: var(--projects-violet);
 }
 
 /* Project Switcher */
@@ -764,56 +748,7 @@
   height: 15px;
 }
 
-.psw-btn__ext {
-  width: 12px;
-  height: 12px;
-  opacity: 0.82;
-  transition: transform 0.25s ease;
-}
-
-.psw-btn__arrow {
-  width: 14px;
-  height: 14px;
-}
-
 .psw-btn:focus-visible {
-  outline: 3px solid var(--projects-violet);
-  outline-offset: 2px;
-}
-
-.psw-pager {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.psw-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow:
-    inset 0 0 0 1px rgba(28, 18, 69, 0.1),
-    0 12px 22px -20px rgba(28, 18, 69, 0.55);
-  color: var(--projects-ink);
-  cursor: pointer;
-  transition:
-    background-color 0.22s ease,
-    color 0.22s ease,
-    box-shadow 0.22s ease,
-    transform 0.25s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.psw-arrow svg {
-  width: 13px;
-  height: 13px;
-}
-
-.psw-arrow:focus-visible {
   outline: 3px solid var(--projects-violet);
   outline-offset: 2px;
 }
@@ -850,16 +785,6 @@
 
   .psw-btn--demo:hover {
     background: #ffd166;
-  }
-
-  .psw-btn:hover .psw-btn__ext {
-    transform: translate(2px, -2px);
-  }
-
-  .psw-arrow:hover {
-    background: var(--projects-violet);
-    color: #ffffff;
-    transform: translateY(-1px);
   }
 }
 
@@ -924,22 +849,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.projects-more__link svg {
-  flex: none;
-  width: 15px;
-  height: 15px;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 @media (hover: hover) {
   .projects-more__link:hover {
     background: #4a31b8;
     transform: translateY(-1px);
     box-shadow: 0 20px 34px -18px rgba(91, 63, 209, 0.8);
-  }
-
-  .projects-more__link:hover svg {
-    transform: translate(2px, -2px);
   }
 }
 
@@ -1006,15 +920,6 @@
     min-height: 46px;
   }
 
-  .psw-pager {
-    justify-content: flex-end;
-    margin-left: 0;
-  }
-
-  .psw-arrow {
-    width: 46px;
-    height: 46px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1023,18 +928,12 @@
   .psw-toggle__chevron,
   .psw-reset,
   .psw-btn,
-  .psw-btn__ext,
-  .psw-arrow,
-  .projects-more__link,
-  .projects-more__link svg {
+  .projects-more__link {
     transition: none;
   }
 
   .psw-btn:hover,
-  .psw-btn:hover .psw-btn__ext,
-  .psw-arrow:hover,
-  .projects-more__link:hover,
-  .projects-more__link:hover svg {
+  .projects-more__link:hover {
     transform: none;
   }
 }
@@ -1063,9 +962,6 @@
   color: var(--projects-accent);
 }
 
-.app.dark .projects-choose svg {
-  color: var(--projects-accent);
-}
 
 .app.dark .psw-search input,
 .app.dark .psw-select select {
@@ -1158,13 +1054,6 @@
   box-shadow: inset 0 0 0 1.5px rgba(185, 164, 255, 0.4);
 }
 
-.app.dark .psw-arrow {
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 12px 22px -20px rgba(0, 0, 0, 0.65);
-}
-
 .app.dark .projects-more {
   border-top-color: rgba(244, 241, 255, 0.12);
 }
@@ -1173,7 +1062,6 @@
 .app.dark .psw-toggle:focus-visible,
 .app.dark .psw-reset:focus-visible,
 .app.dark .psw-btn:focus-visible,
-.app.dark .psw-arrow:focus-visible,
 .app.dark .projects-more__link:focus-visible {
   outline-color: var(--projects-accent);
 }
@@ -1202,10 +1090,5 @@
   .app.dark .psw-btn--ghost:hover {
     background: rgba(255, 255, 255, 0.14);
     box-shadow: inset 0 0 0 1.5px var(--projects-accent);
-  }
-
-  .app.dark .psw-arrow:hover {
-    background: var(--projects-violet);
-    color: #ffffff;
   }
 }

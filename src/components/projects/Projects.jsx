@@ -54,34 +54,10 @@ function ChevronDownIcon() {
   );
 }
 
-function ChevronIcon({ direction }) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={direction === "prev" ? "M9.5 3.5 5 8l4.5 4.5" : "m6.5 3.5 4.5 4.5-4.5 4.5"} />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg className="psw-btn__arrow" viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M1.5 6h16M12.8 1.3 17.5 6l-4.7 4.7" />
-    </svg>
-  );
-}
-
 function GitHubIcon() {
   return (
     <svg className="psw-btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z" />
-    </svg>
-  );
-}
-
-function ExternalIcon() {
-  return (
-    <svg className="psw-btn__ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
     </svg>
   );
 }
@@ -128,13 +104,6 @@ export default function Projects() {
 
   const resetFilters = () => applyFilters("", "");
 
-  const stepPreview = (direction) => {
-    const pool = filtered.length > 0 ? filtered : PROJECTS;
-    const current = pool.findIndex((project) => project.id === selectedId);
-    const base = current === -1 ? 0 : current;
-    selectProject(pool[(base + direction + pool.length) % pool.length].id);
-  };
-
   const handleListKeys = (event) => {
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
     const buttons = Array.from(event.currentTarget.querySelectorAll(".psw-item"));
@@ -161,7 +130,6 @@ export default function Projects() {
         <header className="projects-head">
           <FadeContent className="projects-reveal" blur={4} duration={0.8} threshold={0.2}>
             <p className="projects-eyebrow">
-              <span className="projects-eyebrow__dot" aria-hidden="true" />
               Projets
             </p>
           </FadeContent>
@@ -178,7 +146,6 @@ export default function Projects() {
           <FadeContent className="projects-reveal projects-choose" blur={4} duration={0.9} delay={0.14} threshold={0.2}>
             <p>
               <span>Sélectionne un projet pour en voir les détails.</span>
-              <ArrowIcon />
             </p>
           </FadeContent>
         </header>
@@ -303,14 +270,6 @@ export default function Projects() {
                   <span className="psw-preview__count">
                     {selected.index} <span>/ {pad(PROJECTS.length)}</span>
                   </span>
-                  <div className="psw-pager" role="group" aria-label="Naviguer entre les projets">
-                    <button type="button" className="psw-arrow" onClick={() => stepPreview(-1)} aria-label="Projet précédent">
-                      <ChevronIcon direction="prev" />
-                    </button>
-                    <button type="button" className="psw-arrow" onClick={() => stepPreview(1)} aria-label="Projet suivant">
-                      <ChevronIcon direction="next" />
-                    </button>
-                  </div>
                 </div>
               </div>
 
@@ -369,17 +328,14 @@ export default function Projects() {
                     <a className="psw-btn psw-btn--primary" href={selected.links.github} target="_blank" rel="noreferrer">
                       <GitHubIcon />
                       <span>Voir sur GitHub</span>
-                      <ExternalIcon />
                       <span className="sr-only"> (ouvre dans un nouvel onglet)</span>
                     </a>
                     <button type="button" className="psw-btn psw-btn--ghost" onClick={() => setModalId(selected.id)}>
                       <span>Voir la fiche complète</span>
-                      <ArrowIcon />
                     </button>
                     {selected.links.demo && (
                       <a className="psw-btn psw-btn--demo" href={selected.links.demo} target="_blank" rel="noreferrer">
                         <span>Voir la démonstration</span>
-                        <ExternalIcon />
                         <span className="sr-only"> (ouvre dans un nouvel onglet)</span>
                       </a>
                     )}
@@ -400,9 +356,6 @@ export default function Projects() {
             </p>
             <a className="projects-more__link" href="https://github.com/Sirad12" target="_blank" rel="noreferrer">
               Voir tout mon GitHub (@Sirad12)
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-              </svg>
               <span className="sr-only"> (ouvre dans un nouvel onglet)</span>
             </a>
           </div>
