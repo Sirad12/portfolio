@@ -17,13 +17,7 @@ export default function About() {
       <div className="about-canvas">
         <header className="about-head">
           <FadeContent className="about-reveal" blur={4} duration={0.8} threshold={0.2}>
-            <p className="about-eyebrow">
-              <span className="about-eyebrow__num">01</span>
-              <span className="about-eyebrow__dash" aria-hidden="true">
-                —
-              </span>
-              <span>À propos</span>
-            </p>
+            <p className="about-eyebrow">À propos</p>
           </FadeContent>
 
           <div className="about-title" role="heading" aria-level={2}>
@@ -38,32 +32,57 @@ export default function About() {
 
         <div className="about-story">
           <div className="about-info">
-            <FadeContent className="about-reveal about-info__section" blur={4} duration={0.9} delay={0.05} threshold={0.15}>
-              <p className="about-info__caption">Formation</p>
+            <FadeContent
+              className="about-reveal about-info__section about-info__section--formation"
+              blur={4}
+              duration={0.9}
+              delay={0.05}
+              threshold={0.15}
+            >
+              <div className="about-formation__top">
+                <p className="about-info__caption">Formation</p>
+                <p className="about-info__period">2024 — en cours</p>
+              </div>
+              <div className="about-formation__mono" aria-hidden="true">
+                L3
+              </div>
               <h3 className="about-info__title">Licence 3 Informatique.</h3>
               <p className="about-info__sub">Option Big Data.</p>
               <p className="about-info__sub">Dakar Institute of Technology.</p>
-              <p className="about-info__period">2024 — en cours</p>
             </FadeContent>
 
-            <FadeContent className="about-reveal about-info__section" blur={4} duration={0.9} delay={0.1} threshold={0.15}>
+            <FadeContent
+              className="about-reveal about-info__section about-info__section--distinctions"
+              blur={4}
+              duration={0.9}
+              delay={0.1}
+              threshold={0.15}
+            >
               <p className="about-info__caption">Distinctions</p>
-              <h3 className="about-info__title">AWS Educate.</h3>
-              <p className="about-info__sub">Badges obtenus · 2025.</p>
-              <a
-                className="about-info__link"
-                href="https://www.credly.com/users/ndeye-sira-dia/badges"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Voir mes badges
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-                </svg>
-              </a>
+              <div className="about-info__body">
+                <h3 className="about-info__title">AWS Educate.</h3>
+                <p className="about-info__sub">Badges obtenus · 2025.</p>
+                <a
+                  className="about-info__link"
+                  href="https://www.credly.com/users/ndeye-sira-dia/badges"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Voir mes badges
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                  </svg>
+                </a>
+              </div>
             </FadeContent>
 
-            <FadeContent className="about-reveal about-info__section" blur={4} duration={0.9} delay={0.15} threshold={0.15}>
+            <FadeContent
+              className="about-reveal about-info__section about-info__section--langs"
+              blur={4}
+              duration={0.9}
+              delay={0.15}
+              threshold={0.15}
+            >
               <p className="about-info__caption">Langues</p>
               <ul className="about-langs">
                 <li className="about-lang">
