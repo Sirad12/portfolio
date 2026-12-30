@@ -93,24 +93,16 @@
 }
 
 .about-info__caption {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  width: fit-content;
   margin: 0 0 14px;
-  font-size: 0.68rem;
-  font-weight: 600;
+  padding: 0 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.16em;
-  line-height: 1.2;
+  line-height: 1.3;
   text-transform: uppercase;
-  color: var(--about-ink-faint);
-}
-
-.about-info__caption::before {
-  content: "";
-  width: 18px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--about-violet);
+  color: var(--about-violet);
+  background: linear-gradient(transparent 62%, rgba(255, 197, 61, 0.55) 62%);
 }
 
 .about-info__list {
@@ -340,8 +332,9 @@
   color: var(--about-accent);
 }
 
-.app.dark .about-info__caption::before {
-  background: var(--about-accent);
+.app.dark .about-info__caption {
+  color: var(--about-accent);
+  background: linear-gradient(transparent 62%, rgba(255, 197, 61, 0.32) 62%);
 }
 
 .app.dark .about-info__item {
